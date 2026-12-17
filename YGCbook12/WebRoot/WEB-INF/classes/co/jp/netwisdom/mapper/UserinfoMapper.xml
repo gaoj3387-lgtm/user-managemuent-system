@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTO Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="co.jp.netwisdom.mapper.UserinfoMapper">
+    <insert id="save" parameterType="co.jp.netwisdom.entity.Userinfo">
+        insert into userinfo(username,password,sex,major,intro) values(#{username},#{password},#{sex},#{major},#{intro})
+    </insert>
+    <update id="delUserInfo">
+        update userinfo set delFlg='1' where username = #{0}
+    </update>
+    <select id="findUserInfoAndHobby" resultType="co.jp.netwisdom.entity.UserinfoHobby">
+       select userinfo.username,password,sex,major,intro,hobby from 
+       (select * from userinfo where delFlg = '0') userinfo
+       left join  (select * from hobby where delFlg = '0') hobby
+       on userinfo.username = hobby.username 
+       where sex = #{1}
+        <if test='param1 != ""' >
+         and userinfo.username = #{0}
+        </if>
+         <if test='param3 != ""' >
+         and major = #{2}
+        </if>
+    </select>
+    
+    <select id="checkUserNm" resultType="co.jp.netwisdom.entity.Userinfo">
+      select * from userinfo where delFlg = '0' and username = #{0}
+    </select>
+    
+    <select id="findUserInfoAndHobbyByUsername" resultType="co.jp.netwisdom.entity.UserinfoHobby">
+      select userinfo.username username,password,sex,major,intro,hobby from 
+      (select * from userinfo where delFlg = '0') userinfo left join 
+      (select * from hobby where delFlg = '0') hobby
+      on userinfo.username = hobby.username where 
+      userinfo.username = #{0}
+    </select>
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"  
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+ 
+    <context:component-scan base-package="co.jp.netwisdom.service"/>
+    <!-- <context:annotation-config/> -->
+ 
+    <!-- DAO- START-->
+    <!-- 把BookInfoDAO加入到容器中-->
+    <bean id="bookInfoDAO" class="cn.key.dao.BookInfoDAO">
+        <property name="name" value="张一琦"></property>
+    	<property name="template" ref="jdbcTemplate"></property>
+    </bean>
+    <!-- DAO- END-->
+    <!-- SERVICE- START-->
+    <!-- SERVICE- END-->
+    <!-- UTILS- START-->
+    <!-- UTILS- START-->
+    <bean id="jdbcTemplate" class="cn.key.dbManager.JdbcTemplate"></bean>
+    <!-- UTILS- END-->
+    
+    <!-- ACTION- START-->
+    	 <!--  <bean name="/userRegister" class="co.jp.netwisdom.action.UserRigsterAction">
+    	  </bean>	 -->
+    <!-- ACTION- END-->
+    
+</beans>
